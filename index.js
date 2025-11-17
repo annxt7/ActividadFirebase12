@@ -5,11 +5,13 @@ const app = express();
 
 // Middlewares
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static("public"));
 
-// Rutas
+// Primero las rutas dinámicas
 const authRoutes = require("./routes/authRoutes");
 app.use("/", authRoutes);
+
+// Luego archivos estáticos
+app.use(express.static("public"));
 
 // Servidor
 const PORT = process.env.PORT || 3000;
