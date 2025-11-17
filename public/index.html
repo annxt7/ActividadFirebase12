@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Home</h1>
+
+<p id="email"></p>
+<p id="uid"></p>
+
+<a href="/logout">Cerrar sesión</a>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  document.getElementById("email").textContent = "Correo: " + params.get("email");
+  document.getElementById("uid").textContent = "ID usuario: " + params.get("uid");
+</script>
+
+</body>
+</html>
